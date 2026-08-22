@@ -106,13 +106,7 @@ export default function ProductDetailPage({ params }: { params: Promise<{ slug: 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
             {/* Image */}
             <div className="aspect-square bg-gradient-to-b from-[#1a1a1a] to-[#0f0f0f] border border-[#1a1a1a] rounded-xl flex items-center justify-center relative overflow-hidden">
-              {product.image && product.image !== '/images/products/placeholder.svg' ? (
-                <img src={product.image as string} alt={product.name as string} className="w-full h-full object-cover" />
-              ) : (
-                <div className="text-[#c5a55a]/20 text-[120px] font-bold" style={{ fontFamily: 'var(--font-playfair)' }}>
-                  CT
-                </div>
-              )}
+              <img src={(product.image as string) || '/images/products/placeholder.svg'} alt={product.name as string} className="w-full h-full object-cover" />
               {tags.length > 0 && (
                 <div className="absolute top-4 left-4 flex gap-2">
                   {tags.includes('NUEVO') && <Badge variant="nuevo">Nuevo</Badge>}

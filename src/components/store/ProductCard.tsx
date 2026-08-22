@@ -45,16 +45,7 @@ export default function ProductCard({ product }: ProductCardProps) {
       <div className="card-premium rounded-2xl overflow-hidden">
         {/* Image */}
         <div className="product-image-container aspect-square flex items-center justify-center">
-          {product.image && product.image !== '/images/products/placeholder.svg' ? (
-            <img src={product.image} alt={product.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-          ) : (
-            <>
-              <div className="absolute inset-0 bg-[url('/images/leather-texture.svg')] opacity-20" />
-              <div className="relative text-[#c5a55a]/20 text-7xl font-bold group-hover:scale-110 transition-transform duration-500" style={{ fontFamily: 'var(--font-playfair)' }}>
-                CT
-              </div>
-            </>
-          )}
+          <img src={product.image || '/images/products/placeholder.svg'} alt={product.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
 
           {/* Tags */}
           {tags.length > 0 && (
