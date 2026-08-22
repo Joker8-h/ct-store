@@ -1,0 +1,25 @@
+<svg width="1920" height="1080" viewBox="0 0 1920 1080" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1920" height="1080" fill="#0a0a0a"/>
+  <!-- Radial gold glow -->
+  <circle cx="1400" cy="540" r="500" fill="url(#glow1)" opacity="0.4"/>
+  <circle cx="1400" cy="540" r="300" fill="url(#glow2)" opacity="0.2"/>
+  <!-- Subtle grid pattern -->
+  <pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse">
+    <path d="M 60 0 L 0 0 0 60" fill="none" stroke="#c5a55a" stroke-width="0.3" opacity="0.08"/>
+  </pattern>
+  <rect width="1920" height="1080" fill="url(#grid)"/>
+  <!-- Diagonal accent lines -->
+  <line x1="0" y1="1080" x2="800" y2="0" stroke="#c5a55a" stroke-width="0.5" opacity="0.05"/>
+  <line x1="200" y1="1080" x2="1000" y2="0" stroke="#c5a55a" stroke-width="0.5" opacity="0.05"/>
+  <defs>
+    <radialGradient id="glow1" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#c5a55a" stop-opacity="0.3"/>
+      <stop offset="0.5" stop-color="#c5a55a" stop-opacity="0.1"/>
+      <stop offset="1" stop-color="#0a0a0a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#d4af37" stop-opacity="0.4"/>
+      <stop offset="1" stop-color="#0a0a0a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+</svg>

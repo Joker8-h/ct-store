@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">
+  <rect width="400" height="400" fill="#0a0a0a"/>
+  <rect x="1" y="1" width="398" height="398" fill="none" stroke="#1a1a1a" stroke-width="1"/>
+  <text x="200" y="180" text-anchor="middle" font-family="Georgia, serif" font-size="72" font-weight="bold" fill="#c5a55a" opacity="0.3">CT</text>
+  <text x="200" y="240" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" fill="#333">Sin imagen</text>
+</svg>

@@ -1,0 +1,94 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Category {
+  id          String    @id @default(cuid())
+  name        String
+  slug        String    @unique
+  description String?
+  image       String?
+  order       Int       @default(0)
+  active      Boolean   @default(true)
+  products    Product[]
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+model Product {
+  id            String    @id @default(cuid())
+  name          String
+  slug          String    @unique
+  description   String
+  price         Int
+  originalPrice Int?
+  image         String    @default("/images/products/placeholder.svg")
+  images        String?
+  categoryId    String
+  category      Category  @relation(fields: [categoryId], references: [id])
+  tags          String?
+  stock         Int       @default(0)
+  featured      Boolean   @default(false)
+  active        Boolean   @default(true)
+  orderItems    OrderItem[]
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+}
+
+model Order {
+  id              String      @id @default(cuid())
+  orderNumber     Int         @unique
+  customerName    String
+  customerPhone   String
+  customerEmail   String?
+  customerAddress String
+  customerBarrio  String?
+  customerCity    String
+  customerNotes   String?
+  items           OrderItem[]
+  total           Int
+  status          String      @default("pendiente")
+  paymentMethod   String      @default("nequi")
+  whatsappSent    Boolean     @default(false)
+  adminNotes      String?
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+}
+
+model OrderItem {
+  id        String  @id @default(cuid())
+  orderId   String
+  order     Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId String
+  product   Product @relation(fields: [productId], references: [id])
+  quantity  Int
+  price     Int
+  name      String
+  image     String
+}
+
+model Settings {
+  id              String @id @default("singleton")
+  storeName       String @default("C&T STORE")
+  storeDescription String?
+  whatsappNumber  String @default("")
+  nequiNumber     String @default("")
+  nequiName       String @default("")
+  address         String @default("")
+  termsText       String @default("")
+  updatedAt       DateTime @updatedAt
+}
+
+model Admin {
+  id        String   @id @default(cuid())
+  username  String   @unique
+  password  String
+  name      String
+  role      String   @default("admin")
+  createdAt DateTime @default(now())
+}

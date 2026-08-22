@@ -1,0 +1,28 @@
+<svg width="1920" height="1080" viewBox="0 0 1920 1080" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1920" height="1080" fill="#0a0a0a"/>
+  <!-- Radial glow from center-left -->
+  <defs>
+    <radialGradient id="glow1" cx="0.3" cy="0.5" r="0.6">
+      <stop offset="0%" stop-color="#c5a55a" stop-opacity="0.12"/>
+      <stop offset="50%" stop-color="#c5a55a" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#0a0a0a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#glow1)"/>
+  <!-- Geometric pattern -->
+  <circle cx="200" cy="200" r="150" stroke="#c5a55a" stroke-width="0.5" fill="none" opacity="0.06"/>
+  <circle cx="200" cy="200" r="200" stroke="#c5a55a" stroke-width="0.3" fill="none" opacity="0.04"/>
+  <circle cx="1700" cy="800" r="180" stroke="#c5a55a" stroke-width="0.5" fill="none" opacity="0.05"/>
+  <circle cx="1700" cy="800" r="250" stroke="#c5a55a" stroke-width="0.3" fill="none" opacity="0.03"/>
+  <!-- Horizontal lines -->
+  <line x1="0" y1="400" x2="600" y2="400" stroke="#c5a55a" stroke-width="0.3" opacity="0.04"/>
+  <line x1="1320" y1="600" x2="1920" y2="600" stroke="#c5a55a" stroke-width="0.3" opacity="0.04"/>
+  <!-- Vignette -->
+  <rect width="1920" height="1080" fill="url(#vignette2)"/>
+  <defs>
+    <radialGradient id="vignette2" cx="0.5" cy="0.5" r="0.7">
+      <stop offset="0%" stop-color="#0a0a0a" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#0a0a0a" stop-opacity="0.8"/>
+    </radialGradient>
+  </defs>
+</svg>

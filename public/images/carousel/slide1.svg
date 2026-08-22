@@ -1,0 +1,27 @@
+<svg width="1920" height="1080" viewBox="0 0 1920 1080" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1920" height="1080" fill="#0a0a0a"/>
+  <!-- Light rays from top right -->
+  <defs>
+    <linearGradient id="ray1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#c5a55a" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#0a0a0a" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="ray2" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#d4af37" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#0a0a0a" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect x="960" y="0" width="960" height="1080" fill="url(#ray1)"/>
+  <rect x="1100" y="0" width="820" height="1080" fill="url(#ray2)"/>
+  <!-- Subtle diagonal lines -->
+  <line x1="1920" y1="0" x2="1200" y2="1080" stroke="#c5a55a" stroke-width="0.5" opacity="0.06"/>
+  <line x1="1920" y1="200" x2="1400" y2="1080" stroke="#c5a55a" stroke-width="0.3" opacity="0.04"/>
+  <!-- Vignette -->
+  <rect width="1920" height="1080" fill="url(#vignette1)"/>
+  <defs>
+    <radialGradient id="vignette1" cx="0.5" cy="0.5" r="0.7">
+      <stop offset="0%" stop-color="#0a0a0a" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#0a0a0a" stop-opacity="0.7"/>
+    </radialGradient>
+  </defs>
+</svg>
