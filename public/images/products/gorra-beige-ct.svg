@@ -1,24 +1,36 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="500" height="500" viewBox="0 0 500 500">
+<svg width="500" height="500" viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#111111"/>
-      <stop offset="100%" style="stop-color:#0a0a0a"/>
-    </linearGradient>
-    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#c5a55a"/>
-      <stop offset="50%" style="stop-color:#e8d48b"/>
-      <stop offset="100%" style="stop-color:#c5a55a"/>
+    <linearGradient id="bgGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#1a1a1a;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#222222;stop-opacity:1" />
     </linearGradient>
   </defs>
-  <rect width="500" height="500" fill="url(#bg)"/>
-  <circle cx="250" cy="220" r="120" fill="none" stroke="#1a1a1a" stroke-width="2"/>
-  <path d="M130 240 Q130 160 250 140 Q370 160 370 240 L370 260 Q370 270 360 270 L140 270 Q130 270 130 260 Z" fill="#1a1a1a" stroke="#c5a55a" stroke-width="1.5"/>
-  <ellipse cx="250" cy="270" rx="140" ry="20" fill="#2a2a2a" stroke="#c5a55a" stroke-width="1"/>
-  <path d="M140 260 Q140 250 150 248 L350 248 Q360 250 360 260" fill="none" stroke="#c5a55a" stroke-width="0.5" opacity="0.5"/>
-  <circle cx="250" cy="200" r="25" fill="none" stroke="url(#gold)" stroke-width="2"/>
-  <text x="250" y="207" text-anchor="middle" font-family="Georgia,serif" font-size="18" font-weight="bold" fill="#c5a55a">CT</text>
-  <line x1="170" y1="310" x2="330" y2="310" stroke="#c5a55a" stroke-width="0.5" opacity="0.3"/>
-  <text x="250" y="350" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="bold" fill="#ffffff">Gorra Beige CT</text>
-  <text x="250" y="380" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" fill="#666">Edicion Premium</text>
-  <text x="250" y="420" text-anchor="middle" font-family="Georgia,serif" font-size="14" fill="#c5a55a" letter-spacing="4">C&T STORE</text>
+  
+  <!-- Background -->
+  <rect width="500" height="500" fill="url(#bgGradient)" />
+  
+  <!-- Gold border/frame -->
+  <rect x="10" y="10" width="480" height="480" fill="none" stroke="#c5a55a" stroke-width="2" />
+  
+  <!-- Beige cap silhouette -->
+  <path d="M150,220 Q250,120 350,220 L370,240 Q250,200 130,240 Z" fill="#1a1a1a" stroke="#222" stroke-width="2"/>
+  <ellipse cx="250" cy="240" rx="120" ry="30" fill="#1a1a1a"/>
+  <path d="M130,240 Q250,200 370,240 L370,260 Q250,220 130,260 Z" fill="#222"/>
+  
+  <!-- Cap visor -->
+  <path d="M100,260 Q250,230 400,260 L380,290 Q250,260 120,290 Z" fill="#1a1a1a" stroke="#222" stroke-width="1"/>
+  
+  <!-- Gold accent lines -->
+  <line x1="150" y1="200" x2="350" y2="200" stroke="#c5a55a" stroke-width="2"/>
+  <path d="M200,180 Q250,160 300,180" fill="none" stroke="#c5a55a" stroke-width="2"/>
+  
+  <!-- CT logo circle -->
+  <circle cx="250" cy="180" r="40" fill="#c5a55a"/>
+  <text x="250" y="180" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="24" fill="#1a1a1a">C&T</text>
+  
+  <!-- Product name -->
+  <text x="250" y="350" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="white">GORRA BEIGE CT</text>
+  
+  <!-- C&T STORE -->
+  <text x="250" y="450" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#c5a55a">C&T STORE</text>
 </svg>
