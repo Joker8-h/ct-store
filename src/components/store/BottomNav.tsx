@@ -2,15 +2,15 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { Home, ShoppingBag, Sparkles, ShoppingCart, User } from 'lucide-react'
+import { Home, ShoppingBag, Sparkles, ShoppingCart, Tag } from 'lucide-react'
 import { useCart } from '@/hooks/useCart'
 
 const navItems = [
   { href: '/', label: 'Inicio', icon: Home },
   { href: '/tienda', label: 'Tienda', icon: ShoppingBag },
   { href: '/tienda?category=nuevos', label: 'Nuevos', icon: Sparkles },
+  { href: '/tienda?category=ofertas', label: 'Ofertas', icon: Tag },
   { href: '/carrito', label: 'Carrito', icon: ShoppingCart },
-  { href: '/admin/login', label: 'Cuenta', icon: User },
 ]
 
 export default function BottomNav() {
