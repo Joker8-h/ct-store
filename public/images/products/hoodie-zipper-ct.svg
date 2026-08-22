@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="500" viewBox="0 0 500 500">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#111111"/>
+      <stop offset="100%" style="stop-color:#0a0a0a"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#c5a55a"/>
+      <stop offset="50%" style="stop-color:#e8d48b"/>
+      <stop offset="100%" style="stop-color:#c5a55a"/>
+    </linearGradient>
+  </defs>
+  <rect width="500" height="500" fill="url(#bg)"/>
+  <circle cx="250" cy="190" r="100" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+  <path d="M150 200 Q150 140 250 120 Q350 140 350 200 L350 220 Q350 230 340 230 L160 230 Q150 230 150 220 Z" fill="#111111" stroke="#c5a55a" stroke-width="1.5"/>
+  <path d="M150 230 L150 300 Q150 310 160 310 L340 310 Q350 310 350 300 L350 230" fill="#0a0a0a" stroke="#c5a55a" stroke-width="1"/>
+  <path d="M250 120 L250 310" stroke="#c5a55a" stroke-width="2"/>
+  <path d="M220 120 L220 200 Q220 210 230 210 L270 210 Q280 210 280 200 L280 120" fill="none" stroke="#c5a55a" stroke-width="0.5" opacity="0.5"/>
+  <ellipse cx="250" cy="230" rx="80" ry="10" fill="#0a0a0a" stroke="#c5a55a" stroke-width="0.5"/>
+  <circle cx="250" cy="170" r="25" fill="none" stroke="url(#gold)" stroke-width="2"/>
+  <text x="250" y="177" text-anchor="middle" font-family="Georgia,serif" font-size="18" font-weight="bold" fill="#c5a55a">CT</text>
+  <line x1="170" y1="330" x2="330" y2="330" stroke="#c5a55a" stroke-width="0.5" opacity="0.3"/>
+  <text x="250" y="370" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="bold" fill="#ffffff">Hoodie Zipper CT</text>
+  <text x="250" y="400" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" fill="#666">Edicion Premium</text>
+  <text x="250" y="440" text-anchor="middle" font-family="Georgia,serif" font-size="14" fill="#c5a55a" letter-spacing="4">C&T STORE</text>
+</svg>

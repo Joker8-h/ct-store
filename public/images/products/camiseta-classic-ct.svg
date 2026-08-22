@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="500" viewBox="0 0 500 500">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#111111"/>
+      <stop offset="100%" style="stop-color:#0a0a0a"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#c5a55a"/>
+      <stop offset="50%" style="stop-color:#e8d48b"/>
+      <stop offset="100%" style="stop-color:#c5a55a"/>
+    </linearGradient>
+  </defs>
+  <rect width="500" height="500" fill="url(#bg)"/>
+  <circle cx="250" cy="190" r="100" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+  <path d="M170 180 Q170 150 250 130 Q330 150 330 180 L350 200 L330 220 L310 200 L310 280 Q310 290 300 290 L200 290 Q190 290 190 280 L190 200 L170 220 L150 200 Z" fill="#111111" stroke="#c5a55a" stroke-width="1.5"/>
+  <path d="M220 130 L220 200 Q220 210 230 210 L270 210 Q280 210 280 200 L280 130" fill="none" stroke="#c5a55a" stroke-width="0.5" opacity="0.5"/>
+  <path d="M200 290 L200 340 L300 340 L300 290" fill="none" stroke="#c5a55a" stroke-width="0.5" opacity="0.3"/>
+  <circle cx="250" cy="170" r="25" fill="none" stroke="url(#gold)" stroke-width="2"/>
+  <text x="250" y="177" text-anchor="middle" font-family="Georgia,serif" font-size="18" font-weight="bold" fill="#c5a55a">CT</text>
+  <line x1="170" y1="360" x2="330" y2="360" stroke="#c5a55a" stroke-width="0.5" opacity="0.3"/>
+  <text x="250" y="400" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="bold" fill="#ffffff">Camiseta Classic CT</text>
+  <text x="250" y="430" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" fill="#666">Edicion Premium</text>
+  <text x="250" y="460" text-anchor="middle" font-family="Georgia,serif" font-size="14" fill="#c5a55a" letter-spacing="4">C&T STORE</text>
+</svg>

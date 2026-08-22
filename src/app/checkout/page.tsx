@@ -228,11 +228,15 @@ export default function CheckoutPage() {
                     </div>
                   </div>
 
+                  <div className="flex justify-center mb-4">
+                    <img src="/images/payment-brand.svg" alt="C&T Store" className="h-16 w-auto opacity-80" />
+                  </div>
+
                   <div className="bg-[#0a0a0a] border border-[#1a1a1a] rounded-lg p-4 space-y-3">
                     <div className="flex items-center gap-3">
                       <Smartphone className="text-[#c5a55a]" size={18} />
                       <div>
-                        <p className="text-[#666] text-xs">Número Nequi</p>
+                        <p className="text-[#666] text-xs">Numero Nequi</p>
                         <p className="text-white font-medium">{settings.nequiNumber || 'Cargar desde admin'}</p>
                       </div>
                     </div>
@@ -247,7 +251,7 @@ export default function CheckoutPage() {
                     )}
                     <div className="border-t border-[#1a1a1a] pt-3">
                       <p className="text-[#a0a0a0] text-sm">
-                        Abre tu app Nequi y envía <span className="text-[#c5a55a] font-bold">{formatCurrency(total)}</span> al número indicado.
+                        Abre tu app Nequi y envia <span className="text-[#c5a55a] font-bold">{formatCurrency(total)}</span> al numero indicado.
                       </p>
                     </div>
                   </div>
