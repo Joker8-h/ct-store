@@ -11,7 +11,7 @@ const slides = [
     subtitle: 'Ropa y gorras de alta calidad para hombres que marcan la diferencia.',
     cta: 'VER COLECCION',
     ctaLink: '/tienda',
-    bg: '/images/carousel/slide1.svg',
+    bg: 'https://images.unsplash.com/photo-1523381294911-8d3cead13475?w=1400&h=700&fit=crop&crop=center',
   },
   {
     id: 2,
@@ -19,7 +19,7 @@ const slides = [
     subtitle: 'Descubre las ultimas tendencias en moda urbana premium.',
     cta: 'VER NOVEDADES',
     ctaLink: '/tienda?category=nuevos',
-    bg: '/images/carousel/slide2.svg',
+    bg: 'https://images.unsplash.com/photo-1556906781-9a412961c28c?w=1400&h=700&fit=crop&crop=center',
   },
   {
     id: 3,
@@ -27,7 +27,7 @@ const slides = [
     subtitle: 'Disenos exclusivos que completan tu estilo personal.',
     cta: 'VER GORRAS',
     ctaLink: '/tienda?category=gorras',
-    bg: '/images/carousel/slide3.svg',
+    bg: 'https://images.unsplash.com/photo-1525740615880-50bb88fe0b1f?w=1400&h=700&fit=crop&crop=center',
   },
 ]
 
