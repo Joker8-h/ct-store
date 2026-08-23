@@ -1,9 +1,10 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import Link from 'next/link'
 import { Search, ShoppingCart, Menu, X } from 'lucide-react'
 import { useCart } from '@/hooks/useCart'
+import { useRouter } from 'next/navigation'
 
 const navLinks = [
   { href: '/', label: 'Inicio' },
@@ -17,13 +18,32 @@ const navLinks = [
 export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const [searchOpen, setSearchOpen] = useState(false)
+  const [searchQuery, setSearchQuery] = useState('')
+  const searchRef = useRef<HTMLInputElement>(null)
   const itemCount = useCart((s) => s.getItemCount())
+  const router = useRouter()
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 20)
     window.addEventListener('scroll', handleScroll)
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
+
+  useEffect(() => {
+    if (searchOpen && searchRef.current) {
+      searchRef.current.focus()
+    }
+  }, [searchOpen])
+
+  const handleSearch = (e: React.FormEvent) => {
+    e.preventDefault()
+    if (searchQuery.trim()) {
+      router.push(`/tienda?search=${encodeURIComponent(searchQuery.trim())}`)
+      setSearchOpen(false)
+      setSearchQuery('')
+    }
+  }
 
   return (
     <header
@@ -60,7 +80,10 @@ export default function Header() {
 
           {/* Icons */}
           <div className="flex items-center gap-2">
-            <button className="p-2.5 text-[#808080] hover:text-[#c5a55a] transition-colors rounded-full hover:bg-[#c5a55a]/10">
+            <button 
+              onClick={() => setSearchOpen(true)}
+              className="p-2.5 text-[#808080] hover:text-[#c5a55a] transition-colors rounded-full hover:bg-[#c5a55a]/10"
+            >
               <Search size={18} />
             </button>
             <Link 
@@ -105,6 +128,34 @@ export default function Header() {
           </nav>
         </div>
       </div>
+      {/* Search Modal */}
+      {searchOpen && (
+        <div className="fixed inset-0 z-[100] flex items-start justify-center pt-24 px-4" onClick={() => setSearchOpen(false)}>
+          <div className="absolute inset-0 bg-[#0a0a0a]/80 backdrop-blur-sm" />
+          <form 
+            onSubmit={handleSearch} 
+            className="relative w-full max-w-xl bg-[#111111] border border-[#2a2a2a] rounded-2xl p-2 flex items-center gap-2 shadow-2xl animate-fade-in-down"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <Search size={20} className="text-[#c5a55a] ml-3 shrink-0" />
+            <input
+              ref={searchRef}
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Buscar productos..."
+              className="flex-1 bg-transparent text-white placeholder-[#666] py-3 px-2 outline-none text-base"
+            />
+            <button 
+              type="button" 
+              onClick={() => setSearchOpen(false)}
+              className="p-2 text-[#666] hover:text-white transition-colors"
+            >
+              <X size={18} />
+            </button>
+          </form>
+        </div>
+      )}
     </header>
   )
 }

@@ -12,6 +12,7 @@ import { ProductType, CategoryType } from '@/types'
 function TiendaContent() {
   const searchParams = useSearchParams()
   const categorySlug = searchParams.get('category')
+  const searchQuery = searchParams.get('search')
 
   const [products, setProducts] = useState<ProductType[]>([])
   const [categories, setCategories] = useState<CategoryType[]>([])
@@ -26,7 +27,14 @@ function TiendaContent() {
       try {
         const tagMap: Record<string, string> = { nuevos: 'NUEVO', ofertas: 'OFERTA' }
         const tag = tagMap[selectedCategory || '']
-        const url = tag ? `/api/products?tag=${tag}` : selectedCategory ? `/api/products?category=${selectedCategory}` : '/api/products'
+        let url = '/api/products'
+        if (searchQuery) {
+          url = `/api/products?search=${encodeURIComponent(searchQuery)}`
+        } else if (tag) {
+          url = `/api/products?tag=${tag}`
+        } else if (selectedCategory) {
+          url = `/api/products?category=${selectedCategory}`
+        }
         const [prodRes, catRes] = await Promise.all([fetch(url), fetch('/api/categories')])
         const prodData = await prodRes.json()
         const catData = await catRes.json()
@@ -36,7 +44,7 @@ function TiendaContent() {
       finally { setLoading(false) }
     }
     fetchData()
-  }, [selectedCategory])
+  }, [selectedCategory, searchQuery])
 
   const handleCategoryChange = (slug: string | null) => {
     setSelectedCategory(slug)
@@ -57,7 +65,7 @@ function TiendaContent() {
             <div className="text-center">
               <span className="text-[#c5a55a] text-sm font-medium tracking-widest uppercase">Tienda</span>
               <h1 className="text-4xl md:text-6xl font-bold text-white mt-4 mb-4" style={{ fontFamily: 'var(--font-playfair)' }}>
-                {currentCategory ? currentCategory.name : 'Nuestra Coleccion'}
+                {searchQuery ? `Resultados para "${searchQuery}"` : currentCategory ? currentCategory.name : 'Nuestra Coleccion'}
               </h1>
               {currentCategory?.description && (
                 <p className="text-[#808080] text-lg max-w-2xl mx-auto">{currentCategory.description}</p>
@@ -159,9 +167,11 @@ function TiendaContent() {
                 </div>
               ) : (
                 <div className="text-center py-20 card-premium rounded-2xl">
-                  <p className="text-[#666] text-lg mb-4">No se encontraron productos</p>
+                  <p className="text-[#666] text-lg mb-4">
+                    {searchQuery ? `No se encontraron productos para "${searchQuery}"` : 'No se encontraron productos'}
+                  </p>
                   <button 
-                    onClick={() => handleCategoryChange(null)} 
+                    onClick={() => window.history.pushState({}, '', '/tienda')} 
                     className="text-[#c5a55a] hover:underline"
                   >
                     Ver todos los productos

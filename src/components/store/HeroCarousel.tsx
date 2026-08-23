@@ -74,7 +74,7 @@ export default function HeroCarousel() {
       ))}
 
       {/* Dark overlay for text readability */}
-      <div className="absolute inset-0 bg-[#0a0a0a]/40" />
+      <div className="absolute inset-0 bg-gradient-to-r from-[#0a0a0a]/90 via-[#0a0a0a]/70 to-[#0a0a0a]/50" />
 
       {/* Content */}
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 z-10 py-32 w-full">
